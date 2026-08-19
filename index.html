@@ -3,466 +3,937 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PULSERARTE — Pulseras personalizadas</title>
+
+<title>Pulsearte | Pulseras personalizadas</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-  :root{
-    --blush:#FBF3F0;
-    --plum:#3E1B33;
-    --plum-soft:#5E3350;
-    --rose:#E05A7D;
-    --rose-dark:#C6395F;
-    --gold:#C9A24B;
-    --ink:#2B1A25;
-    --cream-card:#FFFBF9;
-    --line:#EBD9D3;
-    --shadow:0 14px 40px -18px rgba(62,27,51,.35);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:'Nunito Sans',system-ui,sans-serif;
-    background:var(--blush);
-    color:var(--ink);
-    line-height:1.6;
-    overflow-x:hidden;
-  }
-  h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.1;letter-spacing:-.01em}
-  a{color:inherit;text-decoration:none}
-  img,svg{display:block;max-width:100%}
-  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
 
-  /* HEADER */
-  header{
-    position:sticky;top:0;z-index:50;
-    background:rgba(251,243,240,.85);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .bar{display:flex;align-items:center;justify-content:space-between;height:72px}
-  .logo{display:flex;align-items:center;gap:11px;font-family:'Fraunces';font-weight:800;font-size:1.35rem;color:var(--plum)}
-  .logo .knot{width:34px;height:34px;flex:none}
-  nav{display:flex;gap:28px;font-weight:700;font-size:.95rem}
-  nav a{color:var(--plum-soft);transition:color .2s}
-  nav a:hover{color:var(--rose-dark)}
-  .cart-btn{
-    display:flex;align-items:center;gap:8px;
-    background:var(--plum);color:#fff;border:none;cursor:pointer;
-    font-family:inherit;font-weight:800;font-size:.9rem;
-    padding:10px 16px;border-radius:999px;position:relative;transition:transform .15s,background .2s;
-  }
-  .cart-btn:hover{background:var(--rose-dark);transform:translateY(-1px)}
-  .cart-count{
-    background:var(--gold);color:var(--plum);font-size:.72rem;font-weight:800;
-    min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px;
-  }
-  @media(max-width:760px){nav{display:none}}
+html{
+  scroll-behavior:smooth;
+}
 
-  /* HERO */
-  .hero{position:relative;padding:70px 0 60px;overflow:hidden}
-  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;
-    text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;font-weight:800;
-    color:var(--rose-dark);margin-bottom:20px;
-  }
-  .eyebrow::before{content:"";width:26px;height:2px;background:var(--gold)}
-  .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);color:var(--plum);font-weight:800}
-  .hero h1 em{font-style:italic;color:var(--rose)}
-  .hero p{font-size:1.12rem;color:var(--plum-soft);margin:22px 0 30px;max-width:30ch}
-  .cta-row{display:flex;gap:14px;flex-wrap:wrap}
-  .btn{
-    font-family:inherit;font-weight:800;cursor:pointer;border:none;
-    padding:15px 26px;border-radius:999px;font-size:.98rem;transition:transform .15s,box-shadow .2s;
-  }
-  .btn-primary{background:var(--rose);color:#fff;box-shadow:0 10px 24px -10px var(--rose)}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px var(--rose)}
-  .btn-ghost{background:transparent;color:var(--plum);border:2px solid var(--plum)}
-  .btn-ghost:hover{background:var(--plum);color:#fff}
-  .hero-art{position:relative;display:grid;place-items:center}
-  .hero-art .ring{
-    position:absolute;inset:0;margin:auto;width:340px;height:340px;
-    border:2px dashed var(--gold);border-radius:50%;opacity:.5;animation:spin 40s linear infinite;
-  }
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .badge-float{
-    position:absolute;background:var(--cream-card);border:1px solid var(--line);
-    box-shadow:var(--shadow);border-radius:16px;padding:12px 16px;font-weight:800;font-size:.85rem;color:var(--plum);
-  }
-  .badge-float small{display:block;font-weight:600;color:var(--plum-soft);font-size:.72rem}
-  .bf1{top:6%;left:-4%}
-  .bf2{bottom:8%;right:-2%}
-  @media(max-width:860px){
-    .hero-grid{grid-template-columns:1fr;text-align:center}
-    .hero p{margin-left:auto;margin-right:auto}
-    .cta-row{justify-content:center}
-    .eyebrow{justify-content:center}
-    .hero-art{order:-1}
-    .bf1{left:2%}.bf2{right:2%}
+body{
+  font-family:'Poppins',sans-serif;
+  background:#fff8fb;
+  color:#33252d;
+}
+
+header{
+  background:white;
+  border-bottom:1px solid #f0dce5;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.navbar{
+  max-width:1100px;
+  margin:auto;
+  padding:15px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  font-size:1.6rem;
+  font-weight:800;
+  color:#d94d7b;
+}
+
+.logo span{
+  color:#49303d;
+}
+
+nav{
+  display:flex;
+  gap:25px;
+}
+
+nav a{
+  text-decoration:none;
+  color:#49303d;
+  font-weight:600;
+}
+
+nav a:hover{
+  color:#d94d7b;
+}
+
+.cart{
+  border:none;
+  background:#d94d7b;
+  color:white;
+  padding:10px 17px;
+  border-radius:30px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.hero{
+  max-width:1100px;
+  margin:auto;
+  padding:65px 20px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+}
+
+.hero h1{
+  font-size:clamp(2.4rem,5vw,4rem);
+  line-height:1.1;
+  color:#49303d;
+  margin-bottom:20px;
+}
+
+.hero h1 span{
+  color:#d94d7b;
+}
+
+.hero p{
+  color:#705866;
+  font-size:1.05rem;
+  margin-bottom:25px;
+  max-width:500px;
+}
+
+.btn{
+  display:inline-block;
+  border:none;
+  padding:14px 24px;
+  border-radius:30px;
+  background:#d94d7b;
+  color:white;
+  text-decoration:none;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.btn:hover{
+  background:#bd3b67;
+}
+
+.hero-image{
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 15px 40px rgba(80,40,60,.15);
+}
+
+.hero-image img{
+  width:100%;
+  height:380px;
+  object-fit:cover;
+  display:block;
+}
+
+.section{
+  max-width:1100px;
+  margin:auto;
+  padding:70px 20px;
+}
+
+.title{
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.title h2{
+  font-size:2.2rem;
+  color:#49303d;
+  margin-bottom:8px;
+}
+
+.title p{
+  color:#806572;
+}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.card{
+  background:white;
+  border:1px solid #f0dce5;
+  border-radius:20px;
+  overflow:hidden;
+  transition:.2s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 15px 35px rgba(80,40,60,.12);
+}
+
+.card img{
+  width:100%;
+  height:240px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:20px;
+}
+
+.card h3{
+  color:#49303d;
+  margin-bottom:7px;
+}
+
+.card p{
+  color:#806572;
+  font-size:.9rem;
+  margin-bottom:15px;
+}
+
+.price{
+  font-size:1.4rem;
+  font-weight:800;
+  color:#d94d7b;
+}
+
+.card-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.add{
+  border:none;
+  background:#49303d;
+  color:white;
+  padding:10px 15px;
+  border-radius:20px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.add:hover{
+  background:#d94d7b;
+}
+
+.info{
+  background:#49303d;
+  color:white;
+}
+
+.info .title h2{
+  color:white;
+}
+
+.info .title p{
+  color:#ead7df;
+}
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.step{
+  text-align:center;
+  padding:25px;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:18px;
+}
+
+.number{
+  width:45px;
+  height:45px;
+  margin:0 auto 15px;
+  border-radius:50%;
+  background:#d94d7b;
+  display:grid;
+  place-items:center;
+  font-weight:800;
+}
+
+.step h3{
+  margin-bottom:8px;
+}
+
+.step p{
+  color:#ead7df;
+  font-size:.9rem;
+}
+
+footer{
+  background:#2e2027;
+  color:#ead7df;
+  text-align:center;
+  padding:35px 20px;
+}
+
+footer strong{
+  color:white;
+  font-size:1.3rem;
+}
+
+footer p{
+  margin-top:8px;
+  font-size:.9rem;
+}
+
+.whatsapp{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  background:#25D366;
+  color:white;
+  display:grid;
+  place-items:center;
+  text-decoration:none;
+  font-size:1.7rem;
+  box-shadow:0 5px 20px rgba(0,0,0,.2);
+  z-index:50;
+}
+
+/* CARRITO */
+
+.drawer{
+  position:fixed;
+  top:0;
+  right:-400px;
+  width:min(390px,100%);
+  height:100%;
+  background:white;
+  z-index:200;
+  box-shadow:-10px 0 35px rgba(0,0,0,.2);
+  transition:.3s;
+  display:flex;
+  flex-direction:column;
+}
+
+.drawer.open{
+  right:0;
+}
+
+.drawer-header{
+  padding:20px;
+  border-bottom:1px solid #eee;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.drawer-header h2{
+  color:#49303d;
+}
+
+.close{
+  border:none;
+  background:none;
+  font-size:1.5rem;
+  cursor:pointer;
+}
+
+.cart-items{
+  flex:1;
+  overflow:auto;
+  padding:20px;
+}
+
+.cart-item{
+  padding:15px 0;
+  border-bottom:1px solid #eee;
+}
+
+.cart-item strong{
+  display:block;
+}
+
+.cart-controls{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:8px;
+}
+
+.cart-controls button{
+  width:28px;
+  height:28px;
+  border:none;
+  border-radius:7px;
+  background:#f2e7ec;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.cart-footer{
+  padding:20px;
+  border-top:1px solid #eee;
+}
+
+.total{
+  display:flex;
+  justify-content:space-between;
+  font-size:1.2rem;
+  font-weight:800;
+  margin-bottom:15px;
+}
+
+.whatsapp-order{
+  width:100%;
+  border:none;
+  padding:14px;
+  border-radius:25px;
+  background:#25D366;
+  color:white;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.4);
+  z-index:150;
+  display:none;
+}
+
+.overlay.open{
+  display:block;
+}
+
+@media(max-width:800px){
+
+  nav{
+    display:none;
   }
 
-  /* MARQUEE */
-  .strip{background:var(--plum);color:var(--blush);padding:14px 0;overflow:hidden;white-space:nowrap}
-  .strip .track{display:inline-block;animation:slide 22s linear infinite;font-family:'Fraunces';font-style:italic;font-size:1.05rem}
-  .strip .track span{margin:0 26px;opacity:.9}
-  .strip .track span b{color:var(--gold);font-style:normal}
-  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-  /* PRODUCTS */
-  .section{padding:80px 0}
-  .head{max-width:640px;margin-bottom:44px}
-  .head .eyebrow{margin-bottom:14px}
-  .head h2{font-size:clamp(2rem,4.5vw,2.9rem);color:var(--plum)}
-  .head p{color:var(--plum-soft);margin-top:12px;font-size:1.05rem}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:560px){.grid{grid-template-columns:1fr}}
-  .card{
-    background:var(--cream-card);border:1px solid var(--line);border-radius:22px;
-    overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;
-  }
-  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
-  .card .thumb{aspect-ratio:1/1;background:radial-gradient(circle at 50% 40%,#fff,#f6e9e4)}
-  .card .body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
-  .card h3{font-size:1.28rem;color:var(--plum);font-weight:600}
-  .card .desc{color:var(--plum-soft);font-size:.9rem;margin:6px 0 16px;flex:1}
-  .card .foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .price{font-family:'Fraunces';font-weight:800;font-size:1.4rem;color:var(--rose-dark)}
-  .add{
-    background:var(--plum);color:#fff;border:none;cursor:pointer;font-family:inherit;font-weight:800;
-    font-size:.85rem;padding:11px 16px;border-radius:999px;transition:background .2s,transform .15s;white-space:nowrap;
-  }
-  .add:hover{background:var(--rose);transform:scale(1.04)}
-  .add.added{background:var(--gold);color:var(--plum)}
-  .tag{
-    display:inline-block;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;
-    color:var(--rose-dark);background:#fce6ec;padding:4px 10px;border-radius:999px;margin-bottom:10px;width:max-content;
+  .hero{
+    grid-template-columns:1fr;
+    text-align:center;
+    padding-top:40px;
   }
 
-  /* HOW IT WORKS */
-  .how{background:var(--plum);color:var(--blush)}
-  .how .head h2{color:#fff}
-  .how .head p{color:#e7cfe0}
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
-  @media(max-width:760px){.steps{grid-template-columns:1fr}}
-  .step{border-top:2px solid var(--gold);padding-top:20px}
-  .step .n{font-family:'Fraunces';font-weight:800;font-size:2.4rem;color:var(--gold);line-height:1}
-  .step h3{color:#fff;font-size:1.3rem;margin:8px 0 8px;font-weight:600}
-  .step p{color:#e7cfe0;font-size:.95rem}
-
-  /* FOOTER */
-  footer{background:#2a1122;color:#e7cfe0;padding:56px 0 30px}
-  .foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:36px}
-  footer h4{font-family:'Fraunces';color:#fff;font-size:1.4rem;margin-bottom:6px}
-  footer a{color:#e7cfe0;transition:color .2s}
-  footer a:hover{color:var(--gold)}
-  .foot-links{display:flex;flex-direction:column;gap:8px;font-size:.95rem}
-  .foot-copy{border-top:1px solid #4a2740;padding-top:20px;font-size:.82rem;color:#b79bad;text-align:center}
-
-  /* CART DRAWER */
-  .overlay{position:fixed;inset:0;background:rgba(43,26,37,.5);opacity:0;visibility:hidden;transition:.25s;z-index:90}
-  .overlay.open{opacity:1;visibility:visible}
-  .drawer{
-    position:fixed;top:0;right:0;height:100%;width:min(420px,100%);
-    background:var(--blush);z-index:100;display:flex;flex-direction:column;
-    transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);box-shadow:-20px 0 50px -20px rgba(0,0,0,.4);
+  .hero p{
+    margin-left:auto;
+    margin-right:auto;
   }
-  .drawer.open{transform:translateX(0)}
-  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:22px;border-bottom:1px solid var(--line)}
-  .drawer-head h3{font-size:1.5rem;color:var(--plum)}
-  .close{background:none;border:none;cursor:pointer;font-size:1.5rem;color:var(--plum-soft);line-height:1}
-  .items{flex:1;overflow-y:auto;padding:18px 22px}
-  .empty{text-align:center;color:var(--plum-soft);margin-top:60px}
-  .empty svg{margin:0 auto 14px;opacity:.5}
-  .ci{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
-  .ci .ci-img{width:64px;height:64px;border-radius:14px;background:#f6e9e4;flex:none;overflow:hidden}
-  .ci-info{flex:1;min-width:0}
-  .ci-info h4{font-family:'Nunito Sans';font-weight:800;font-size:.98rem;color:var(--plum)}
-  .ci-info .ci-price{color:var(--rose-dark);font-weight:800;font-size:.92rem}
-  .qty{display:flex;align-items:center;gap:10px;margin-top:8px}
-  .qty button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:800;color:var(--plum);font-size:1rem;line-height:1}
-  .qty span{font-weight:800;min-width:18px;text-align:center}
-  .remove{background:none;border:none;color:var(--plum-soft);cursor:pointer;font-size:.78rem;text-decoration:underline;margin-left:auto;align-self:flex-start}
-  .drawer-foot{padding:22px;border-top:1px solid var(--line);background:var(--cream-card)}
-  .totrow{display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem;color:var(--plum);margin-bottom:16px}
-  .totrow .t{font-family:'Fraunces';font-size:1.5rem;color:var(--rose-dark)}
-  .checkout{width:100%;justify-content:center;display:flex;align-items:center;gap:10px}
-  .note{font-size:.78rem;color:var(--plum-soft);text-align:center;margin-top:12px}
+
+  .hero-image{
+    order:-1;
+  }
+
+  .products{
+    grid-template-columns:1fr;
+  }
+
+  .steps{
+    grid-template-columns:1fr;
+  }
+
+  .hero-image img{
+    height:300px;
+  }
+}
 </style>
 </head>
+
 <body>
 
-<!-- ===== HEADER ===== -->
 <header>
-  <div class="wrap bar">
-    <a href="#" class="logo">
-      <svg class="knot" viewBox="0 0 40 40" fill="none">
-        <circle cx="20" cy="20" r="18" stroke="#C9A24B" stroke-width="2" stroke-dasharray="3 4"/>
-        <circle cx="20" cy="11" r="4" fill="#E05A7D"/>
-        <circle cx="29" cy="20" r="4" fill="#3E1B33"/>
-        <circle cx="20" cy="29" r="4" fill="#C9A24B"/>
-        <circle cx="11" cy="20" r="4" fill="#E05A7D"/>
-      </svg>
-      Hilo &amp; Cuenta
-    </a>
+  <div class="navbar">
+
+    <div class="logo">
+      Pulse<span>arte</span>
+    </div>
+
     <nav>
-      <a href="#catalogo">Catálogo</a>
-      <a href="#como">Cómo funciona</a>
-      <a href="#contacto">Contacto</a>
+      <a href="#inicio">Inicio</a>
+      <a href="#pulseras">Pulseras</a>
+      <a href="#como">Cómo comprar</a>
     </nav>
-    <button class="cart-btn" onclick="openCart()">
-      Carrito
-      <span class="cart-count" id="count">0</span>
+
+    <button class="cart" onclick="openCart()">
+      🛒 Carrito <span id="count">0</span>
     </button>
+
   </div>
 </header>
 
-<!-- ===== HERO ===== -->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">Hechas a mano · JCM</span>
-      <h1>Pulseras que <em>cuentan</em> tu historia</h1>
-      <p>Elige colores, cuentas y letras. Cada pieza se arma a pedido, solo para ti o para regalar.</p>
-      <div class="cta-row">
-        <button class="btn btn-primary" onclick="document.getElementById('catalogo').scrollIntoView()">Ver catálogo</button>
-        <a class="btn btn-ghost" href="#como">Cómo pedir</a>
-      </div>
-    </div>
-    <div class="hero-art">
-      <div class="ring"></div>
-      <svg viewBox="0 0 320 320" width="320" height="320" aria-label="Pulsera personalizada">
-        <defs>
-          <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#E05A7D"/><stop offset="1" stop-color="#C9A24B"/>
-          </linearGradient>
-        </defs>
-        <circle cx="160" cy="160" r="98" fill="none" stroke="url(#hg)" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
-        <g>
-          <circle cx="160" cy="62" r="18" fill="#E05A7D"/>
-          <circle cx="228" cy="92" r="16" fill="#3E1B33"/>
-          <circle cx="258" cy="160" r="18" fill="#C9A24B"/>
-          <circle cx="228" cy="228" r="16" fill="#E05A7D"/>
-          <circle cx="160" cy="258" r="18" fill="#5E3350"/>
-          <circle cx="92" cy="228" r="16" fill="#C9A24B"/>
-          <circle cx="62" cy="160" r="18" fill="#E05A7D"/>
-          <circle cx="92" cy="92" r="16" fill="#3E1B33"/>
-          <rect x="146" y="146" width="28" height="28" rx="6" fill="#fff" stroke="#C9A24B" stroke-width="2"/>
-          <text x="160" y="166" font-family="Fraunces,serif" font-size="18" font-weight="800" fill="#E05A7D" text-anchor="middle">♥</text>
-        </g>
-      </svg>
-      <div class="badge-float bf1">Desde S/ 12<small>envíos a todo el país</small></div>
-      <div class="badge-float bf2">100% personalizable<small>colores &amp; nombres</small></div>
-    </div>
+
+<!-- INICIO -->
+
+<section class="hero" id="inicio">
+
+  <div>
+    <h1>
+      Pulseras hechas a mano
+      <span>para ti</span>
+    </h1>
+
+    <p>
+      En Pulsearte creamos pulseras clásicas,
+      coloridas y personalizadas a mano.
+      Elige tus colores y lleva una pulsera única.
+    </p>
+
+    <a href="#pulseras" class="btn">
+      Ver pulseras
+    </a>
   </div>
+
+  <div class="hero-image">
+
+    <!-- Foto real de referencia -->
+    <img
+      src="https://static.platform.michaels.com/2c-prd/en_US/62858367015088.jpg"
+      alt="Pulseras artesanales coloridas">
+
+  </div>
+
 </section>
 
-<!-- ===== STRIP ===== -->
-<div class="strip">
-  <div class="track">
-    <span>Cuentas de colores <b>·</b></span><span>Nombres &amp; iniciales <b>·</b></span>
-    <span>Piedras naturales <b>·</b></span><span>Hilo encerado <b>·</b></span>
-    <span>Para parejas <b>·</b></span><span>Amistad <b>·</b></span>
-    <span>Cuentas de colores <b>·</b></span><span>Nombres &amp; iniciales <b>·</b></span>
-    <span>Piedras naturales <b>·</b></span><span>Hilo encerado <b>·</b></span>
-    <span>Para parejas <b>·</b></span><span>Amistad <b>·</b></span>
-  </div>
-</div>
 
-<!-- ===== PRODUCTS ===== -->
-<section class="section" id="catalogo">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">El catálogo</span>
-      <h2>Elige tu estilo, la personalizas tú</h2>
-      <p>Al hacer el pedido nos dices los colores, el nombre o las iniciales que quieres. Cada pulsera se arma a mano.</p>
-    </div>
-    <div class="grid" id="grid"></div>
+<!-- PRODUCTOS -->
+
+<section class="section" id="pulseras">
+
+  <div class="title">
+
+    <h2>Nuestras pulseras</h2>
+
+    <p>
+      Pulseras clásicas hechas a mano.
+      <strong>S/ 5 cada una.</strong>
+    </p>
+
   </div>
+
+  <div class="products">
+
+    <div class="card">
+
+      <img
+        src="https://static.platform.michaels.com/2c-prd/en_US/62858367015088.jpg"
+        alt="Pulsera clásica de colores">
+
+      <div class="card-content">
+
+        <h3>Clásica Colorida</h3>
+
+        <p>
+          Pulsera tejida a mano con colores
+          alegres y combinables.
+        </p>
+
+        <div class="card-bottom">
+
+          <span class="price">S/ 5</span>
+
+          <button class="add" onclick="addToCart('Clásica Colorida')">
+            Agregar
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="card">
+
+      <img
+        src="https://i.etsystatic.com/26001058/r/il/9be5be/6929849722/il_570xN.6929849722_5wli.jpg"
+        alt="Pulsera artesanal tejida">
+
+      <div class="card-content">
+
+        <h3>Clásica Tejida</h3>
+
+        <p>
+          Diseño artesanal con combinación
+          de colores a tu elección.
+        </p>
+
+        <div class="card-bottom">
+
+          <span class="price">S/ 5</span>
+
+          <button class="add" onclick="addToCart('Clásica Tejida')">
+            Agregar
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="card">
+
+      <img
+        src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=80"
+        alt="Pulsera artesanal">
+
+      <div class="card-content">
+
+        <h3>Personalizada</h3>
+
+        <p>
+          Escoge los colores que más te gusten
+          y nosotros la hacemos a mano.
+        </p>
+
+        <div class="card-bottom">
+
+          <span class="price">S/ 5</span>
+
+          <button class="add" onclick="addToCart('Personalizada')">
+            Agregar
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
 </section>
 
-<!-- ===== HOW IT WORKS ===== -->
-<section class="section how" id="como">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow" style="color:var(--gold)">Pedir es fácil</span>
-      <h2>De tu idea a tu muñeca en 3 pasos</h2>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <div class="n">01</div>
-        <h3>Arma tu carrito</h3>
-        <p>Elige los modelos que te gusten y agrégalos al carrito con el botón "Agregar".</p>
-      </div>
-      <div class="step">
-        <div class="n">02</div>
-        <h3>Envía tu pedido</h3>
-        <p>Toca "Pedir por WhatsApp" y se abre un mensaje ya listo con tu lista y el total.</p>
-      </div>
-      <div class="step">
-        <div class="n">03</div>
-        <h3>Personaliza y recibe</h3>
-        <p>Coordinamos colores, nombres y el envío. Tejemos tu pulsera y te la enviamos.</p>
-      </div>
-    </div>
+
+<!-- COMO COMPRAR -->
+
+<section class="section info" id="como">
+
+  <div class="title">
+
+    <h2>¿Cómo comprar?</h2>
+
+    <p>
+      Es muy fácil pedir tu pulsera.
+    </p>
+
   </div>
+
+  <div class="steps">
+
+    <div class="step">
+
+      <div class="number">1</div>
+
+      <h3>Elige</h3>
+
+      <p>
+        Escoge tu pulsera favorita.
+      </p>
+
+    </div>
+
+    <div class="step">
+
+      <div class="number">2</div>
+
+      <h3>Personaliza</h3>
+
+      <p>
+        Dinos los colores que quieres.
+      </p>
+
+    </div>
+
+    <div class="step">
+
+      <div class="number">3</div>
+
+      <h3>Recibe</h3>
+
+      <p>
+        Coordinamos contigo la entrega.
+      </p>
+
+    </div>
+
+  </div>
+
 </section>
 
-<!-- ===== FOOTER ===== -->
-<footer id="contacto">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div style="max-width:280px">
-        <h4>Hilo &amp; Cuenta</h4>
-        <p style="font-size:.95rem">Pulseras personalizadas hechas a mano con cariño. Escríbenos y creamos la tuya.</p>
-      </div>
-      <div class="foot-links">
-        <strong style="color:#fff;margin-bottom:4px">Menú</strong>
-        <a href="#catalogo">Catálogo</a>
-        <a href="#como">Cómo funciona</a>
-      </div>
-      <div class="foot-links">
-        <strong style="color:#fff;margin-bottom:4px">Escríbenos</strong>
-        <a href="https://wa.me/51999999999" target="_blank">WhatsApp</a>
-        <a href="#">Instagram</a>
-        <a href="mailto:hola@hiloycuenta.com">Correo</a>
-      </div>
-    </div>
-    <div class="foot-copy">© 2026 Hilo &amp; Cuenta · Hecho a mano en Arequipa, Perú</div>
-  </div>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <strong>Pulsearte</strong>
+
+  <p>
+    Pulseras personalizadas hechas a mano 💕
+  </p>
+
+  <p>
+    S/ 5 cada pulsera
+  </p>
+
 </footer>
 
-<!-- ===== CART DRAWER ===== -->
+
+<!-- BOTON WHATSAPP -->
+
+<a
+  class="whatsapp"
+  href="https://wa.me/51999999999"
+  target="_blank"
+  aria-label="WhatsApp">
+  💬
+</a>
+
+
+<!-- CARRITO -->
+
 <div class="overlay" id="overlay" onclick="closeCart()"></div>
-<aside class="drawer" id="drawer" aria-label="Carrito de compras">
-  <div class="drawer-head">
-    <h3>Tu carrito</h3>
-    <button class="close" onclick="closeCart()" aria-label="Cerrar">✕</button>
+
+<div class="drawer" id="drawer">
+
+  <div class="drawer-header">
+
+    <h2>Mi carrito</h2>
+
+    <button class="close" onclick="closeCart()">✕</button>
+
   </div>
-  <div class="items" id="items"></div>
-  <div class="drawer-foot">
-    <div class="totrow"><span>Total</span><span class="t" id="total">S/ 0</span></div>
-    <button class="btn btn-primary checkout" onclick="checkout()">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20z"/></svg>
-      Pedir por WhatsApp
+
+  <div class="cart-items" id="cartItems"></div>
+
+  <div class="cart-footer">
+
+    <div class="total">
+
+      <span>Total</span>
+
+      <span id="total">S/ 0</span>
+
+    </div>
+
+    <button class="whatsapp-order" onclick="sendWhatsApp()">
+      💬 Pedir por WhatsApp
     </button>
-    <p class="note">Se abrirá un mensaje con tu pedido listo para enviar.</p>
+
   </div>
-</aside>
+
+</div>
+
 
 <script>
-  /* ====== CAMBIA ESTE NÚMERO POR EL TUYO (código de país + número, sin + ni espacios) ====== */
-  const WHATSAPP = "51999999999"; // ej: Perú 51 + tu número
 
-  /* ====== PRODUCTOS ====== */
-  const beads = c => c.map((col,i)=>`<circle cx="${34+i*22}" cy="80" r="9" fill="${col}"/>`).join("");
-  const braceletSVG = cols => `
-    <svg viewBox="0 0 200 160" width="100%" height="100%">
-      <path d="M20 80 Q100 130 180 80" fill="none" stroke="#e8d3cb" stroke-width="3"/>
-      ${cols.map((col,i)=>{
-        const t=i/(cols.length-1); const x=20+t*160; const y=80+Math.sin(t*Math.PI)*46;
-        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${col}"/>`;
-      }).join("")}
-    </svg>`;
+/*
+=====================================
+ CAMBIA ESTE NÚMERO
+=====================================
+ Perú: 51 + número
+ Ejemplo:
+ 51987654321
+*/
 
-  const products = [
-    {id:1,name:"Confeti",tag:"Más vendida",desc:"Mezcla alegre de colores vivos. Ideal para el día a día.",price:15,cols:["#E05A7D","#C9A24B","#3E1B33","#5E3350","#E05A7D","#C9A24B","#3E1B33"]},
-    {id:2,name:"Nombre a medida",tag:"Personalizada",desc:"Con letras: tu nombre, iniciales o una palabra especial.",price:22,cols:["#3E1B33","#fff","#3E1B33","#fff","#3E1B33","#fff","#3E1B33"]},
-    {id:3,name:"Amanecer",tag:"",desc:"Degradado cálido en tonos rosa y dorado.",price:18,cols:["#3E1B33","#5E3350","#C6395F","#E05A7D","#E8836A","#C9A24B","#E7C46B"]},
-    {id:4,name:"Dúo de amistad",tag:"Set x2",desc:"Dos pulseras iguales para compartir con quien tú quieras.",price:28,cols:["#E05A7D","#3E1B33","#C9A24B","#E05A7D","#3E1B33","#C9A24B","#E05A7D"]},
-    {id:5,name:"Piedra natural",tag:"",desc:"Cuentas de piedra en tonos tierra y detalle dorado.",price:25,cols:["#7C5A4B","#9A7B63","#C9A24B","#7C5A4B","#9A7B63","#C9A24B","#7C5A4B"]},
-    {id:6,name:"Minimal",tag:"",desc:"Discreta y elegante, un solo color con una cuenta de acento.",price:12,cols:["#3E1B33","#3E1B33","#3E1B33","#C9A24B","#3E1B33","#3E1B33","#3E1B33"]},
-  ];
+const WHATSAPP = "51999999999";
 
-  /* ====== ESTADO ====== */
-  let cart = {}; // id -> qty
+let cart = {};
 
-  /* ====== RENDER PRODUCTOS ====== */
-  const grid = document.getElementById('grid');
-  grid.innerHTML = products.map(p=>`
-    <div class="card">
-      <div class="thumb">${braceletSVG(p.cols)}</div>
-      <div class="body">
-        ${p.tag?`<span class="tag">${p.tag}</span>`:""}
-        <h3>${p.name}</h3>
-        <p class="desc">${p.desc}</p>
-        <div class="foot">
-          <span class="price">S/ ${p.price}</span>
-          <button class="add" id="btn-${p.id}" onclick="addToCart(${p.id})">Agregar</button>
+
+/* AGREGAR */
+
+function addToCart(name){
+
+  if(cart[name]){
+    cart[name]++;
+  }else{
+    cart[name] = 1;
+  }
+
+  renderCart();
+
+}
+
+
+/* CAMBIAR CANTIDAD */
+
+function changeQty(name, amount){
+
+  cart[name] += amount;
+
+  if(cart[name] <= 0){
+    delete cart[name];
+  }
+
+  renderCart();
+
+}
+
+
+/* MOSTRAR CARRITO */
+
+function renderCart(){
+
+  const container = document.getElementById("cartItems");
+
+  const names = Object.keys(cart);
+
+  let totalItems = 0;
+
+  names.forEach(name=>{
+    totalItems += cart[name];
+  });
+
+  document.getElementById("count").textContent = totalItems;
+
+  if(names.length === 0){
+
+    container.innerHTML = `
+      <p style="text-align:center;color:#806572;margin-top:40px">
+        Tu carrito está vacío 💕
+      </p>
+    `;
+
+    document.getElementById("total").textContent = "S/ 0";
+
+    return;
+  }
+
+
+  let html = "";
+
+  names.forEach(name=>{
+
+    html += `
+
+      <div class="cart-item">
+
+        <strong>${name}</strong>
+
+        <span>S/ 5 cada una</span>
+
+        <div class="cart-controls">
+
+          <button onclick="changeQty('${name}',-1)">
+            −
+          </button>
+
+          <span>${cart[name]}</span>
+
+          <button onclick="changeQty('${name}',1)">
+            +
+          </button>
+
         </div>
+
       </div>
-    </div>`).join("");
 
-  /* ====== CARRITO ====== */
-  function addToCart(id){
-    cart[id] = (cart[id]||0)+1;
-    const b=document.getElementById('btn-'+id);
-    b.textContent="✓ Añadida"; b.classList.add('added');
-    setTimeout(()=>{b.textContent="Agregar";b.classList.remove('added')},1000);
-    render();
-  }
-  function changeQty(id,d){
-    cart[id]=(cart[id]||0)+d;
-    if(cart[id]<=0) delete cart[id];
-    render();
-  }
-  function removeItem(id){ delete cart[id]; render(); }
+    `;
 
-  function render(){
-    const ids=Object.keys(cart);
-    const totalItems=ids.reduce((s,id)=>s+cart[id],0);
-    const totalPrice=ids.reduce((s,id)=>s+cart[id]*products.find(p=>p.id==id).price,0);
-    document.getElementById('count').textContent=totalItems;
-    document.getElementById('total').textContent="S/ "+totalPrice;
+  });
 
-    const items=document.getElementById('items');
-    if(ids.length===0){
-      items.innerHTML=`<div class="empty">
-        <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#5E3350" stroke-width="1.5">
-          <path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6L5 3H2"/></svg>
-        <p>Tu carrito está vacío.<br>Agrega tu primera pulsera ✨</p>
-      </div>`;
-      return;
-    }
-    items.innerHTML=ids.map(id=>{
-      const p=products.find(x=>x.id==id);
-      return `<div class="ci">
-        <div class="ci-img">${braceletSVG(p.cols)}</div>
-        <div class="ci-info">
-          <h4>${p.name}</h4>
-          <div class="ci-price">S/ ${p.price}</div>
-          <div class="qty">
-            <button onclick="changeQty(${id},-1)">−</button>
-            <span>${cart[id]}</span>
-            <button onclick="changeQty(${id},1)">+</button>
-            <button class="remove" onclick="removeItem(${id})">Quitar</button>
-          </div>
-        </div>
-      </div>`;
-    }).join("");
-  }
+  container.innerHTML = html;
 
-  function openCart(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('open')}
-  function closeCart(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('open')}
+  document.getElementById("total").textContent =
+    "S/ " + (totalItems * 5);
 
-  function checkout(){
-    const ids=Object.keys(cart);
-    if(ids.length===0){alert("Tu carrito está vacío 🙂");return;}
-    let msg="¡Hola Hilo & Cuenta! 🌸 Quiero hacer este pedido:%0A%0A";
-    let total=0;
-    ids.forEach(id=>{
-      const p=products.find(x=>x.id==id);
-      const sub=p.price*cart[id]; total+=sub;
-      msg+=`• ${cart[id]}x ${p.name} — S/ ${sub}%0A`;
-    });
-    msg+=`%0A*Total: S/ ${total}*%0A%0AMe gustaría personalizar los colores/nombres 🙌`;
-    window.open(`https://wa.me/${WHATSAPP}?text=${msg}`,"_blank");
+}
+
+
+/* ABRIR */
+
+function openCart(){
+
+  document.getElementById("drawer")
+    .classList.add("open");
+
+  document.getElementById("overlay")
+    .classList.add("open");
+
+}
+
+
+/* CERRAR */
+
+function closeCart(){
+
+  document.getElementById("drawer")
+    .classList.remove("open");
+
+  document.getElementById("overlay")
+    .classList.remove("open");
+
+}
+
+
+/* WHATSAPP */
+
+function sendWhatsApp(){
+
+  const names = Object.keys(cart);
+
+  if(names.length === 0){
+
+    alert("Agrega una pulsera al carrito.");
+
+    return;
   }
 
-  render();
+  let totalItems = 0;
+
+  let message =
+    "Hola Pulsearte 💕 Quiero hacer un pedido:%0A%0A";
+
+
+  names.forEach(name=>{
+
+    message +=
+      "• " +
+      cart[name] +
+      "x " +
+      name +
+      " — S/ " +
+      (cart[name] * 5) +
+      "%0A";
+
+    totalItems += cart[name];
+
+  });
+
+
+  message +=
+    "%0A*Total: S/ " +
+    (totalItems * 5) +
+    "*";
+
+  message +=
+    "%0A%0AQuiero personalizar mi pulsera con estos colores: ";
+
+
+  window.open(
+    "https://wa.me/" +
+    WHATSAPP +
+    "?text=" +
+    message,
+    "_blank"
+  );
+
+}
+
+
+renderCart();
+
 </script>
+
 </body>
 </html>
-
